@@ -990,8 +990,8 @@ function LocationTrail({ location, navigate }: { location: string; navigate: (ur
         sites: '全部站点',
         history: '历史',
         'reverse-search': '图片反搜',
-        logs: '诊断日志',
-        licenses: '开源许可',
+        logs: '运行与诊断日志',
+        licenses: '开源许可与声明',
       } as Record<string, string>
     )[parts[1] ?? ''] ??
     '页面';
