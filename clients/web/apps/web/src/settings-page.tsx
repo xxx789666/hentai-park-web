@@ -12,6 +12,7 @@ import { resolveThemePreference, setThemeMode } from './native.js';
 import { PageHeader, StateView, errorMessage, useAsync } from './page-ui.js';
 import { PreferenceFields, comicKeys, novelKeys } from './preference-fields.js';
 import { RuntimeSettings } from './runtime-settings.js';
+import { sourceCodeUrl } from './source-code.js';
 import { StorageControls } from './storage-controls.js';
 
 export const settingsSectionTitles = {
@@ -927,6 +928,9 @@ export function SettingsPage({ navigate }: { navigate: (url: string) => void }) 
             </a>
             <a className="chip" href="/licenses" onClick={link}>
               {t('开源许可与声明')}
+            </a>
+            <a className="chip" href={sourceCodeUrl} target="_blank" rel="noreferrer">
+              {t('源代码')}
             </a>
           </div>
           <details>

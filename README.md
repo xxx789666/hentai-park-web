@@ -66,4 +66,4 @@
 
 ## 授權
 
-[AGPL-3.0-only](LICENSE)，第三方聲明見 [docs/licenses](docs/licenses/README.md)。如果你修改後以網路服務的形式提供給別人使用，授權要求你同時向使用者提供修改後的原始碼。
+[AGPL-3.0-only](LICENSE)，第三方聲明見 [docs/licenses](docs/licenses/README.md)。如果你修改後以網路服務的形式提供給別人使用，授權要求你同時向使用者提供修改後的原始碼。網頁的「原始碼」連結寫在 [source-code.ts](clients/web/apps/web/src/source-code.ts)，請改成你自己的儲存庫網址。

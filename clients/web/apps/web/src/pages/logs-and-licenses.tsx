@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { navigateClick } from '../app/app-context.js';
 import { t } from '../i18n.js';
 import { PageHeader, StateView, errorMessage, useAsync } from '../page-ui.js';
+import { sourceCodeUrl, upstreamUrl } from '../source-code.js';
 
 export function LogsPage({ navigate }: { navigate: (to: string) => void }) {
   const [attempt, setAttempt] = useState(0);
@@ -112,6 +113,17 @@ export function LicensesPage({ navigate }: { navigate: (to: string) => void }) {
             'HentaiPark 采用 GNU Affero General Public License v3.0 (AGPL-3.0-only) 许可发布。修改或通过网络提供本软件服务时，须按许可证要求公开完整对应源代码并保留原始版权及许可声明。',
           )}
         </p>
+        <p style={{ lineHeight: 1.7 }}>
+          {t('这是修改版，改自 {project}。可以免费取得本版本的完整源代码。', { project: 'twobirdsfly/Hentai-Park v0.17.2' })}
+        </p>
+        <div className="action-row">
+          <a className="primary-link" href={sourceCodeUrl} target="_blank" rel="noreferrer">
+            {t('源代码')}
+          </a>
+          <a className="chip" href={upstreamUrl} target="_blank" rel="noreferrer">
+            {t('上游项目')}
+          </a>
+        </div>
       </section>
       <section className="settings-panel">
         <h2>{t('第三方开源组件')}</h2>

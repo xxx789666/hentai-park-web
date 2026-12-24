@@ -2164,5 +2164,8 @@
   "{count} 个站点无法使用，查看是哪些": "Sitios que no funcionan: {count}. Ver cuáles",
   "要离开应用打开这个链接吗？": "¿Salir de la aplicación y abrir este enlace?",
   "目标网站：{host}": "Sitio de destino: {host}",
-  "打开": "Abrir"
+  "打开": "Abrir",
+  "源代码": "Código fuente",
+  "上游项目": "Proyecto original",
+  "这是修改版，改自 {project}。可以免费取得本版本的完整源代码。": "Esta es una versión modificada de {project}. Su código fuente completo está disponible de forma gratuita."
 }
