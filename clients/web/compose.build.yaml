@@ -1,0 +1,11 @@
+# Source builds only. Use after -f clients/web/compose.yaml.
+services:
+  web:
+    image: hentai-park-web:local
+    # 部分电信商的 DNS 会把站点指向封锁页（证书不受信任，连接会被拒绝），改问公共 DNS。
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    build:
+      context: ../..
+      dockerfile: clients/web/Dockerfile

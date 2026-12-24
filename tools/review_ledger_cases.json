@@ -1,0 +1,215 @@
+[
+ {
+  "name": "only reviewed rows are approved",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\nbeta-demo,0.0.1,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,pending,\ngamma-demo,0.0.1,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,blocked,reviews/alpha-demo.md\n",
+  "approved": {
+   "alpha-demo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ },
+ {
+  "name": "a pending row may already have a record",
+  "table": "key,version,sha256,status,evidence\nbeta-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,pending,reviews/alpha-demo.md\n",
+  "approved": {}
+ },
+ {
+  "name": "no trailing newline",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md",
+  "approved": {
+   "alpha-demo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ },
+ {
+  "name": "CRLF line endings",
+  "table": "key,version,sha256,status,evidence\r\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\r\n",
+  "approved": {
+   "alpha-demo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ },
+ {
+  "name": "evidence is free text without commas or quotes",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,\u5be9\u67e5\u7d00\u9304 \u7b2c 1 \u4efd\n",
+  "approved": {
+   "alpha-demo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ },
+ {
+  "name": "no rows",
+  "table": "key,version,sha256,status,evidence\n",
+  "approved": {}
+ },
+ {
+  "name": "empty file",
+  "table": "",
+  "approved": null
+ },
+ {
+  "name": "byte order mark",
+  "table": "\ufeffkey,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "another header",
+  "table": "key,version,sha256,status,notes\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "an extra column in the header",
+  "table": "key,version,sha256,status,evidence,extra\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a missing field",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed\n",
+  "approved": null
+ },
+ {
+  "name": "an extra field",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md,\n",
+  "approved": null
+ },
+ {
+  "name": "a quoted field",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,\"reviews/alpha-demo.md\"\n",
+  "approved": null
+ },
+ {
+  "name": "a blank line",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n\n",
+  "approved": null
+ },
+ {
+  "name": "a blank line between rows",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n\nbeta-demo,0.0.1,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a duplicate key",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\nalpha-demo,0.0.1,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a duplicate key with another status",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,pending,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a key that differs only in case",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\nAlpha-Demo,0.0.1,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a pending key that differs only in case",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\nalpha-DEMO,0.0.1,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,pending,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "an unknown status",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,approved,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a status in another case",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,Reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a status with a space",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a reviewed row without evidence",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,\n",
+  "approved": null
+ },
+ {
+  "name": "a reviewed row with blank evidence",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,  \n",
+  "approved": null
+ },
+ {
+  "name": "a blocked row without evidence",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\nbeta-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,blocked,\n",
+  "approved": null
+ },
+ {
+  "name": "an uppercase digest",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a short digest",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a long digest",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a digest that is not hexadecimal",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "an empty digest",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "an empty key",
+  "table": "key,version,sha256,status,evidence\n,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a key with a path",
+  "table": "key,version,sha256,status,evidence\n../alpha,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a key with a letter outside ASCII",
+  "table": "key,version,sha256,status,evidence\n\u00e4lpha,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "the reserved application key",
+  "table": "key,version,sha256,status,evidence\n_app,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a key that is too long",
+  "table": "key,version,sha256,status,evidence\nkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a version with two parts",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a version with an empty part",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0..1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a version with digits outside ASCII",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.\u0661,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ },
+ {
+  "name": "a control character",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/\u0007\n",
+  "approved": null
+ },
+ {
+  "name": "a carriage return inside a row",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews\ralpha\n",
+  "approved": null
+ },
+ {
+  "name": "one bad row voids the whole table",
+  "table": "key,version,sha256,status,evidence\nalpha-demo,0.0.1,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,reviewed,reviews/alpha-demo.md\nbeta-demo,0.0.1,x,reviewed,reviews/alpha-demo.md\n",
+  "approved": null
+ }
+]
